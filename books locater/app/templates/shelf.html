@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Shelf · Library Locator{% endblock %}
+{% block content %}
+<section>
+	<h2>Shelf {{ shelf.track_number }} · Floor {{ shelf.floor }}</h2>
+	{% if shelf.location_label %}<p>{{ shelf.location_label }}</p>{% endif %}
+	<h3>Books on this shelf</h3>
+	<ul class="list">
+		{% for book in shelf.books %}
+			<li class="list__item">
+				<strong>{{ book.title }}</strong> by {{ book.author }}
+				<div class="meta">Genre: {{ book.genre or '—' }} · Availability: {{ 'Available' if book.is_available else 'Borrowed' }}</div>
+			</li>
+		{% else %}
+			<li class="list__item">No books on this shelf yet.</li>
+		{% endfor %}
+	</ul>
+</section>
+{% endblock %}

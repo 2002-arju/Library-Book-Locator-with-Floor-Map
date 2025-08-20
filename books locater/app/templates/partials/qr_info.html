@@ -1,0 +1,4 @@
+{% if shelf %}
+<div class="meta">QR Slug: <code>{{ shelf.qr_slug }}</code></div>
+<div class="meta">URL: <code>{{ request.url_root.rstrip('/') + url_for('shelves.shelf_by_qr', qr_slug=shelf.qr_slug) }}</code></div>
+{% endif %}

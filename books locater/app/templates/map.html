@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Floor Map · Library Locator{% endblock %}
+{% block content %}
+<section class="map-page">
+	{% include 'partials/floor_selector.html' %}
+	<div id="svg-container" class="svg-container"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Home · Library Locator{% endblock %}
+{% block content %}
+<section class="hero">
+	<h1 class="hero__title">Locate any book across 5 floors</h1>
+	<p class="hero__subtitle">Search by title, author, or genre. Follow a guided route to the exact shelf.</p>
+	<form class="search" action="{{ url_for('search.search_page') }}" method="get">
+		<input class="search__input" type="text" name="q" placeholder="Search books..." required />
+		<button class="btn" type="submit">Search</button>
+	</form>
+	<div class="hero__cta">
+		<a class="btn btn--secondary" href="{{ url_for('main.map_view') }}">Explore Floor Map</a>
+	</div>
+</section>
+<section class="grid">
+	<div class="grid__col card">
+		<div style="font-size:28px">🔎</div>
+		<h3>Smart Search</h3>
+		<p class="meta">Search 10,000+ books, filter by floor and genre, and jump to the shelf.</p>
+	</div>
+	<div class="grid__col card">
+		<div style="font-size:28px">🗺️</div>
+		<h3>Interactive Maps</h3>
+		<p class="meta">SVG-based floor plans with animated routes and precise markers.</p>
+	</div>
+	<div class="grid__col card">
+		<div style="font-size:28px">📱</div>
+		<h3>QR Shelves</h3>
+		<p class="meta">Scan shelf codes to see all books stored there instantly.</p>
+	</div>
+	<div class="grid__col card">
+		<div style="font-size:28px">🛠️</div>
+		<h3>Admin Tools</h3>
+		<p class="meta">Manage inventory, availability, and shelf assignments with ease.</p>
+	</div>
+</section>
+{% endblock %}

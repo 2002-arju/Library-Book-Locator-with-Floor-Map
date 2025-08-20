@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard · Library Locator{% endblock %}
+{% block content %}
+<section class="grid">
+	<div class="grid__col">
+		<h2>Add Book</h2>
+		<form method="post" action="{{ url_for('admin.create_book') }}" class="form">
+			<label>Title<input type="text" name="title" required /></label>
+			<label>Author<input type="text" name="author" required /></label>
+			<label>Genre<input type="text" name="genre" /></label>
+			<label>ISBN<input type="text" name="isbn" /></label>
+			<label>Description<textarea name="description"></textarea></label>
+			<label>Floor
+				<select name="floor">
+					{% for f in [1,2,3,4,5] %}
+						<option value="{{ f }}">{{ f }}</option>
+					{% endfor %}
+				</select>
+			</label>
+			<label>Shelf
+				<select name="shelf_id">
+					<option value="">—</option>
+					{% for s in shelves %}
+						<option value="{{ s.id }}">Floor {{ s.floor }} · {{ s.track_number }}</option>
+					{% endfor %}
+				</select>
+			</label>
+			<button class="btn" type="submit">Add Book</button>
+		</form>
+	</div>
+	<div class="grid__col">
+		<h2>Add Shelf</h2>
+		<form method="post" action="{{ url_for('admin.create_shelf') }}" class="form">
+			<label>Floor
+				<select name="floor">
+					{% for f in [1,2,3,4,5] %}
+						<option value="{{ f }}">{{ f }}</option>
+					{% endfor %}
+				</select>
+			</label>
+			<label>Rack Number<input type="text" name="track_number" required /></label>
+			<label>QR Slug<input type="text" name="qr_slug" required /></label>
+			<label>Label<input type="text" name="location_label" /></label>
+			<button class="btn" type="submit">Add Shelf</button>
+		</form>
+	</div>
+</section>
+<section>
+	<h2>Recent Books</h2>
+	<table class="table">
+		<thead>
+			<tr><th>Title</th><th>Author</th><th>Genre</th><th>Floor</th><th>Shelf</th><th>Status</th><th>Actions</th></tr>
+		</thead>
+		<tbody>
+			{% for b in books %}
+			<tr>
+				<td>{{ b.title }}</td>
+				<td>{{ b.author }}</td>
+				<td>{{ b.genre or '—' }}</td>
+				<td>{{ b.floor }}</td>
+				<td>{% if b.shelf %}{{ b.shelf.track_number }}{% else %}—{% endif %}</td>
+				<td>{{ 'Available' if b.is_available else 'Borrowed' }}</td>
+				<td>
+					<a class="btn btn--small" href="{{ url_for('admin.edit_book', book_id=b.id) }}">Edit</a>
+					<form method="post" action="{{ url_for('admin.toggle_availability', book_id=b.id) }}" style="display:inline">
+						<button class="btn btn--small" type="submit">Toggle</button>
+					</form>
+					<form method="post" action="{{ url_for('admin.delete_book', book_id=b.id) }}" style="display:inline" onsubmit="return confirm('Delete this book?')">
+						<button class="btn btn--small btn--danger" type="submit">Delete</button>
+					</form>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</section>
+<section>
+	<h2>Recent Activity</h2>
+	<table class="table">
+		<thead>
+			<tr><th>When</th><th>Book</th><th>User</th><th>Email</th><th>Status</th><th>Action</th></tr>
+		</thead>
+		<tbody>
+			{% for r in records %}
+			<tr>
+				<td>{{ r.borrowed_at.strftime('%Y-%m-%d %H:%M') }}</td>
+				<td>#{{ r.book_id }}</td>
+				<td>{% if r.user %}{{ r.user.name }}{% else %}—{% endif %}</td>
+				<td>{% if r.user %}{{ r.user.email }}{% elif r.borrower_email %}{{ r.borrower_email }}{% else %}—{% endif %}</td>
+				<td>{{ 'Returned' if r.returned_at else 'Borrowed' }}</td>
+				<td>
+					{% if not r.returned_at %}
+					<form method="post" action="{{ url_for('admin.mark_return', record_id=r.id) }}" style="display:inline">
+						<button class="btn btn--small" type="submit">Mark Returned</button>
+					</form>
+					{% else %}—{% endif %}
+				</td>
+			</tr>
+			{% else %}
+			<tr><td colspan="6" class="meta">No recent activity.</td></tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</section>
+{% endblock %}

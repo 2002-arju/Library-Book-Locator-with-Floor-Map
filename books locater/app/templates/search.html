@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Search · Library Locator{% endblock %}
+{% block content %}
+<section class="search-page">
+	<form id="search-form" class="search search--page">
+		<input id="search-input" class="search__input" type="text" name="q" value="{{ q }}" placeholder="Search by title, author, or genre" />
+		<select id="filter-floor" class="select">
+			<option value="">All Floors</option>
+			<option value="1">Floor 1</option>
+			<option value="2">Floor 2</option>
+			<option value="3">Floor 3</option>
+			<option value="4">Floor 4</option>
+			<option value="5">Floor 5</option>
+		</select>
+		<button class="btn" type="submit">Search</button>
+	</form>
+	<div class="grid">
+		<div class="grid__col">
+			<ul id="results" class="list"></ul>
+		</div>
+		<div class="grid__col">
+			<div id="map-panel" class="map-panel">
+				{% include 'partials/floor_selector.html' %}
+				<div id="svg-container" class="svg-container"></div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

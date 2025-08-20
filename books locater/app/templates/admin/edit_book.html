@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Edit Book · Admin{% endblock %}
+{% block content %}
+<section class="card card--narrow">
+	<h2>Edit Book</h2>
+	<form method="post" action="{{ url_for('admin.update_book', book_id=book.id) }}" class="form">
+		<label>Title<input type="text" name="title" value="{{ book.title }}" required /></label>
+		<label>Author<input type="text" name="author" value="{{ book.author }}" required /></label>
+		<label>Genre<input type="text" name="genre" value="{{ book.genre or '' }}" /></label>
+		<label>ISBN<input type="text" name="isbn" value="{{ book.isbn or '' }}" /></label>
+		<label>Description<textarea name="description">{{ book.description or '' }}</textarea></label>
+		<label>Floor
+			<select name="floor">
+				{% for f in [1,2,3,4,5] %}
+					<option value="{{ f }}" {% if book.floor == f %}selected{% endif %}>{{ f }}</option>
+				{% endfor %}
+			</select>
+		</label>
+		<label>Shelf
+			<select name="shelf_id">
+				<option value="">—</option>
+				{% for s in shelves %}
+					<option value="{{ s.id }}" {% if book.shelf_id == s.id %}selected{% endif %}>Floor {{ s.floor }} · {{ s.track_number }}</option>
+				{% endfor %}
+			</select>
+		</label>
+		<label><input type="checkbox" name="is_available" {% if book.is_available %}checked{% endif %}/> Available</label>
+		<div style="display:flex;gap:8px">
+			<button class="btn" type="submit">Save</button>
+			<a class="btn btn--secondary" href="{{ url_for('admin.dashboard') }}">Back</a>
+		</div>
+	</form>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login · Library Locator{% endblock %}
+{% block content %}
+<section class="card card--narrow">
+	<h2>Admin Login</h2>
+	<form method="post" action="{{ url_for('auth.login_post') }}" class="form">
+		<label>Email
+			<input type="email" name="email" required />
+		</label>
+		<label>Password
+			<input type="password" name="password" required />
+		</label>
+		<button class="btn" type="submit">Login</button>
+	</form>
+</section>
+{% endblock %}
